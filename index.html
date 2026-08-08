@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Technical Interview Agent</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="navbar">
+      <div class="logo-group">
+        <div class="logo-icon"><i class="fa-solid fa-brain"></i></div>
+        <div class="logo-text">
+          <h1>ApexInterview AI</h1>
+          <span class="sub-tag">Adaptive Technical Assessor</span>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="candidate-selector-wrapper">
+          <label for="candidateSelect"><i class="fa-solid fa-user-gear"></i> Profile:</label>
+          <select id="candidateSelect" class="custom-select">
+            <!-- Dynamically populated -->
+          </select>
+        </div>
+        <button id="startBtn" class="btn btn-primary"><i class="fa-solid fa-play"></i> Start Interview</button>
+        <button id="endBtn" class="btn btn-danger hidden"><i class="fa-solid fa-stop"></i> End Interview</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Left Sidebar: Profile & Context Metrics -->
+      <aside class="sidebar glass-card">
+        <div class="card-header">
+          <h3><i class="fa-solid fa-address-card"></i> Candidate Overview</h3>
+        </div>
+        <div id="profileBody" class="profile-body">
+          <div class="placeholder-profile">
+            <i class="fa-solid fa-id-badge placeholder-icon"></i>
+            <p>Select a candidate profile and click <strong>Start Interview</strong> to begin.</p>
+          </div>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="card-header">
+          <h3><i class="fa-solid fa-chart-line"></i> Session Metrics</h3>
+        </div>
+        <div class="metrics-list">
+          <div class="metric-item">
+            <span class="metric-label"><i class="fa-solid fa-stopwatch"></i> Elapsed Time:</span>
+            <span id="timerDisplay" class="metric-value font-mono">00:00</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label"><i class="fa-solid fa-list-check"></i> Question Counter:</span>
+            <span id="questionCounter" class="metric-value">0 / 8+</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label"><i class="fa-solid fa-layer-group"></i> Days Covered:</span>
+            <span id="daysCoveredBadge" class="badge badge-info">0 / 4 min</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label"><i class="fa-solid fa-tag"></i> Active Topic:</span>
+            <span id="activeTopicBadge" class="badge badge-purple">Not Started</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Main: Chat Container -->
+      <section class="chat-container glass-card">
+        <div class="chat-header">
+          <div class="interviewer-info">
+            <div class="avatar-ai"><i class="fa-solid fa-robot"></i></div>
+            <div>
+              <h2 id="interviewerTitle">AI Lead Technical Interviewer</h2>
+              <p id="interviewerStatus" class="status-online"><span class="pulse-dot"></span> Ready to start</p>
+            </div>
+          </div>
+          <div id="difficultyBadge" class="badge badge-warning hidden">Difficulty: Medium</div>
+        </div>
+
+        <!-- Chat Stream -->
+        <div id="chatMessages" class="chat-messages">
+          <div class="welcome-banner">
+            <div class="welcome-icon"><i class="fa-solid fa-comments"></i></div>
+            <h2>Welcome to ApexInterview AI</h2>
+            <p>This adaptive AI interviewer evaluates your technical capabilities across completed curriculum topics. It adjusts difficulty in real time and probes weak areas with targeted follow-up questions.</p>
+          </div>
+        </div>
+
+        <!-- Typing Indicator -->
+        <div id="typingIndicator" class="typing-indicator hidden">
+          <div class="avatar-ai-sm"><i class="fa-solid fa-robot"></i></div>
+          <div class="typing-bubble">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="typing-text">AI is evaluating & generating response...</span>
+          </div>
+        </div>
+
+        <!-- Answer Input Box -->
+        <div class="input-area">
+          <textarea id="answerInput" placeholder="Type your technical answer here... (Press Enter to submit, Shift+Enter for line break)" disabled></textarea>
+          <button id="sendBtn" class="btn btn-send" disabled>
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Final Feedback Dashboard Modal -->
+    <div id="feedbackModal" class="modal-backdrop hidden">
+      <div class="modal-content glass-card animate-pop">
+        <div class="modal-header">
+          <h2><i class="fa-solid fa-award"></i> Technical Interview Evaluation Dashboard</h2>
+          <button id="closeModalBtn" class="btn-close">&times;</button>
+        </div>
+
+        <div class="modal-body">
+          <!-- Top Row: Score & Recommendation -->
+          <div class="dashboard-top-grid">
+            <div class="score-card glass-subcard">
+              <h3>Overall Performance Score</h3>
+              <div class="score-circle-wrapper">
+                <svg class="score-circle-svg" viewBox="0 0 120 120">
+                  <circle class="circle-bg" cx="60" cy="60" r="50"></circle>
+                  <circle id="scoreCircleProgress" class="circle-progress" cx="60" cy="60" r="50"></circle>
+                </svg>
+                <div id="overallScoreVal" class="score-value">0%</div>
+              </div>
+            </div>
+
+            <div class="recommendation-card glass-subcard">
+              <h3>Hiring Recommendation</h3>
+              <div id="hiringBadge" class="recommendation-badge">Evaluating...</div>
+              <p id="recommendationDesc" class="recommendation-desc">Based on adaptive curriculum coverage and technical accuracy.</p>
+              <div class="summary-stats">
+                <div><strong id="modalQuestionsAsked">0</strong> Questions</div>
+                <div><strong id="modalDaysCovered">0</strong> Days Covered</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Middle Row: Topic Breakdown Cards -->
+          <div class="dashboard-section">
+            <h3><i class="fa-solid fa-list-ol"></i> Topic-wise Performance</h3>
+            <div id="topicBreakdownGrid" class="topic-grid">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Bottom Row: Strengths, Weaknesses, Missed Concepts, Next Steps -->
+          <div class="dashboard-bottom-grid">
+            <div class="detail-card glass-subcard">
+              <h4 class="text-success"><i class="fa-solid fa-thumbs-up"></i> Key Strengths</h4>
+              <ul id="strengthsList" class="detail-list"></ul>
+            </div>
+
+            <div class="detail-card glass-subcard">
+              <h4 class="text-danger"><i class="fa-solid fa-triangle-exclamation"></i> Identified Weaknesses</h4>
+              <ul id="weaknessesList" class="detail-list"></ul>
+            </div>
+
+            <div class="detail-card glass-subcard">
+              <h4 class="text-warning"><i class="fa-solid fa-lightbulb"></i> Missed Concepts</h4>
+              <ul id="missedConceptsList" class="detail-list"></ul>
+            </div>
+
+            <div class="detail-card glass-subcard">
+              <h4 class="text-primary"><i class="fa-solid fa-route"></i> Suggested Next Topics</h4>
+              <ul id="nextTopicsList" class="detail-list"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="modalCloseBtn" class="btn btn-secondary">Close Dashboard</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+
+  {
+    "candidate_id": "cand_1",
+    "name": "Alex Rivera",
+    "target_role": "Junior Python Backend Engineer",
+    "completed_days": [1, 2, 3, 5],
+    "experience_years": 1.5,
+    "self_reported_skills": ["Python", "FastAPI", "SQL Basics", "Git"],
+    "weak_areas": ["py_async", "db_acid", "algo_trees"],
+    "confidence_ratings": {
+      "py_mem": 4,
+      "py_async": 2,
+      "ds_hash": 5,
+      "algo_trees": 2,
+      "db_indexing": 3,
+      "db_acid": 2,
+      "web_fastapi": 4
+    },
+    "notes": "Fast learner, solid syntax understanding, struggles with complex concurrency models and advanced transaction locks."
+  },
+  {
+    "candidate_id": "cand_2",
+    "name": "Priya Sharma",
+    "target_role": "Mid-Level Systems Engineer",
+    "completed_days": [1, 2, 3, 4, 5, 6],
+    "experience_years": 3.5,
+    "self_reported_skills": ["Python", "PostgreSQL", "Redis", "Kafka", "Docker"],
+    "weak_areas": ["sys_messaging", "sec_jwt"],
+    "confidence_ratings": {
+      "py_mem": 4,
+      "py_async": 4,
+      "ds_hash": 5,
+      "algo_trees": 4,
+      "db_indexing": 4,
+      "db_acid": 4,
+      "sys_caching": 4,
+      "sys_messaging": 3,
+      "web_fastapi": 5,
+      "sec_jwt": 3
+    },
+    "notes": "Strong data structure foundation. Needs testing on distributed event handling and JWT security patterns."
+  },
+  {
+    "candidate_id": "cand_3",
+    "name": "Marcus Chen",

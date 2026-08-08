@@ -1,0 +1,41 @@
+{
+  "curriculum_name": "Full Stack & Systems Engineering Curriculum",
+  "version": "1.0",
+  "days":
+  [
+    {
+      "day": 1,
+      "title": "Python Core & Advanced Concepts",
+      "topics": [
+        {
+          "topic_id": "py_mem",
+          "name": "Python Memory Management & GIL",
+          "difficulty": "medium",
+          "key_concepts": ["GIL", "Reference Counting", "Garbage Collection", "Tracemalloc"],
+          "sample_questions": [
+            "How does Python manage memory internally, and what role does the GIL play in multi-threaded Python applications?",
+            "Can you explain reference counting vs cycle detection in Python's garbage collector?"
+          ],
+          "expected_keywords": ["gil", "reference counting", "garbage collection", "cpython", "mutex", "thread safety", "cyclical references"]
+        },
+        {
+          "topic_id": "py_async",
+          "name": "Asyncio & Concurrent Execution",
+          "difficulty": "medium",
+          "key_concepts": ["Event Loop", "Coroutines", "Tasks", "Futures", "async/await"],
+          "sample_questions": [
+            "What is an event loop in Python asyncio, and how does non-blocking I/O differ from multi-threading?",
+            "How would you handle concurrent HTTP requests in Python using asyncio without blocking the main event loop?"
+          ],
+          "expected_keywords": ["event loop", "coroutine", "async", "await", "non-blocking", "tasks", "gather", "io bound"]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "title": "Data Structures & Algorithmic Optimization",
+      "topics": [
+        {
+          "topic_id": "ds_hash",
+          "name": "Hash Tables & Collision Resolution",
+          "difficulty": "easy",
